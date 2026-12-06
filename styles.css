@@ -1,4 +1,4 @@
-    :root { color-scheme: light; --paper:#f6f8fb; --ink:#152030; --muted:#566174; --blue:#243A5A; --line:#d8deea; }
+    :root { color-scheme: light; --paper:#f6f8fb; --ink:#152030; --muted:#566174; --blue:#304155; --line:#d8deea; }
     * { box-sizing:border-box; }
     html { scroll-behavior:smooth; }
     body { position:relative; isolation:isolate; margin:0; background:var(--paper); color:var(--ink); font-family:Georgia,'Times New Roman',serif; -webkit-font-smoothing:antialiased; }
