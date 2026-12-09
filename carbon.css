@@ -200,7 +200,7 @@
 .carbon .notes-list li::marker { color:var(--muted); }
 .carbon .notes-list p { margin:0; }
 .carbon .notes-list .note-file { margin-top:.45rem; }
-.carbon .misc-intro { max-width:65ch; margin:0 0 2rem; font-size:1rem; color:var(--muted); }
+.carbon .misc-intro { margin:0 0 2rem; font-size:1rem; color:var(--muted); }
 .carbon .about-bio { margin:0; padding-block:clamp(1rem, 2.2vw, 2.5rem) clamp(30px,5vw,58px); color:var(--muted); font:400 clamp(16px,1.9vw,20px)/1.48 "Helvetica Neue",Helvetica,Arial,sans-serif; letter-spacing:-.015em; }
 .carbon .about-bio p { margin:0; }
 .carbon .about-bio p:first-child { text-indent:-.082em; }
