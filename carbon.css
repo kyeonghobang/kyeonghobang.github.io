@@ -1,0 +1,134 @@
+.carbon {
+  color-scheme: dark;
+  --ground: #0e100f;
+  --ink: #f2f6f2;
+  --muted: #a4aea6;
+  --link: #95a9c5;
+  --accent: #388cff;
+  --rule: #343b36;
+  --gutter: clamp(22px, 5vw, 68px);
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.carbon *, .carbon *::before, .carbon *::after { box-sizing: border-box; }
+.carbon .page { padding-inline: var(--gutter); }
+.carbon a { color: var(--link); text-underline-offset: .2em; }
+.carbon a:hover { color: var(--ink); }
+.carbon a:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+.carbon ::selection { background: var(--link); color: var(--ground); }
+.carbon .skip {
+  position: absolute;
+  z-index: 2;
+  top: .5rem;
+  left: var(--gutter);
+  padding: .5rem .9rem;
+  background: var(--ink);
+  color: var(--ground);
+  transform: translateY(-160%);
+}
+.carbon .skip:focus { transform: none; }
+.carbon header { border-bottom: 1px solid var(--rule); }
+.carbon nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem clamp(.75rem, 2.5vw, 2rem);
+  padding-block: 14px 10px;
+  font-size: .875rem;
+}
+.carbon nav a { padding-block: .5rem; text-decoration: none; }
+.carbon nav a:first-child { margin-inline-start: .006em; }
+.carbon nav a:hover, .carbon nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.carbon .page-heading { padding-block: clamp(48px, 9vw, 100px) clamp(36px, 5.8vw, 65px); }
+.carbon .page-heading h1 {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: clamp(2rem, 9.5vw, 6.5rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -.063em;
+}
+.carbon .page-heading h1::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-inline: calc(0px - var(--gutter));
+  top: 68%;
+  height: calc(12% + clamp(1.5px, .026em, 3px));
+  transform: translateY(-50%);
+  background: var(--accent);
+  pointer-events: none;
+}
+.carbon .page-heading h1 span {
+  display: inline-block;
+  margin-inline-start: -.07em;
+}
+
+.carbon .section {
+  display: grid;
+  grid-template-columns: minmax(11rem, 1fr) minmax(0, 2fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  border-top: 1px solid var(--rule);
+  padding-block: clamp(2rem, 4vw, 3.5rem) clamp(3rem, 7vw, 6rem);
+}
+.carbon .section h2 {
+  margin: 0;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.carbon .paper { max-width: 50rem; }
+.carbon .paper p { margin: 0; font-size: 1rem; }
+.carbon .paper .metadata { color: var(--muted); font-size: .875rem; }
+.carbon .paper p + .metadata { margin-top: .65rem; }
+.carbon .paper h3 {
+  margin: .75rem 0 1rem;
+  font-family: inherit;
+  font-size: clamp(1.45rem, 2.6vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -.035em;
+}
+.carbon .paper h3 a { text-decoration: none; }
+.carbon .paper h3 a:hover { text-decoration: underline; }
+.carbon .paper-links { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+.carbon .paper-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: .4rem .85rem;
+  border: 1px solid var(--rule);
+  border-radius: .25rem;
+  font-size: .875rem;
+  text-decoration: none;
+}
+.carbon .paper-links a:hover { border-color: currentColor; }
+
+@media (max-width: 42rem) {
+  .carbon .section { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+  .carbon .section h2 br { display: none; }
+  .carbon nav { column-gap: 1.1rem; }
+}
+@media print {
+  .carbon { --ground: white; --ink: black; --muted: #444; --link: #222; --rule: #aaa; --gutter: 0px; }
+  .carbon header, .carbon .skip, .carbon .page-heading h1::before { display: none; }
+  .carbon .page-heading { padding-block: 0 1rem; }
+  .carbon .section { display: block; }
+  .carbon .section h2 { margin-bottom: 1rem; }
+}
