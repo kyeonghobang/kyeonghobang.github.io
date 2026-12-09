@@ -6,7 +6,7 @@
   --link: #95a9c5;
   --accent: #388cff;
   --rule: #343b36;
-  --gutter: clamp(22px, 5vw, 68px);
+  --gutter: max(clamp(22px, 5vw, 68px), calc(50vw - 38rem));
   margin: 0;
   background: var(--ground);
   color: var(--ink);
@@ -201,7 +201,7 @@
 .carbon .notes-list p { margin:0; }
 .carbon .notes-list .note-file { margin-top:.45rem; }
 .carbon .misc-intro { max-width:65ch; margin:0 0 2rem; font-size:1rem; color:var(--muted); }
-.carbon .about-bio { max-width:65ch; margin:0; padding-bottom:clamp(30px,5vw,58px); color:var(--muted); font:400 clamp(16px,1.9vw,20px)/1.48 "Helvetica Neue",Helvetica,Arial,sans-serif; letter-spacing:-.015em; }
+.carbon .about-bio { max-width:65ch; margin:0; padding-block:clamp(1rem, 2.2vw, 2.5rem) clamp(30px,5vw,58px); color:var(--muted); font:400 clamp(16px,1.9vw,20px)/1.48 "Helvetica Neue",Helvetica,Arial,sans-serif; letter-spacing:-.015em; }
 .carbon .about-bio p { margin:0 0 .45em; }
 .carbon .about-bio p:first-child { text-indent:-.082em; }
 .carbon .about-bio p:nth-child(2) { text-indent:-.080em; }
